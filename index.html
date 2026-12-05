@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2FBF7">
+<title>KineticSFX v1.0 — Live Audition Studio | 400 Free Broadcast SFX (48 kHz, -14 LUFS, CC0)</title>
+<meta name="description" content="Audition and download 400 broadcast-ready video editing sound effects: 48 kHz 16-bit mono WAV, -14 LUFS normalized, -1.0 dBFS ceiling, CC0-1.0 commercial use, zero signup.">
+<style>
+  :root{
+    --bg:#F2FBF7;
+    --card:#FFFFFF;
+    --mint:#E6F7F0;
+    --mint-deep:#D5F2E7;
+    --border:#CBECE0;
+    --primary:#10B981;
+    --primary-hover:#059669;
+    --ink:#0F172A;
+    --muted:#475569;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(16,185,129,.08);
+    --shadow-hover:0 2px 4px rgba(15,23,42,.05), 0 14px 34px rgba(16,185,129,.16);
+    --radius-card:18px;
+    --radius-btn:12px;
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:var(--primary-hover);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,p,ul,ol,dl{margin:0}
+  .wrap{width:min(1200px, 100% - 32px);margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:3px solid rgba(16,185,129,.45);outline-offset:2px;border-radius:8px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg,#E6F7F0 0%, #F2FBF7 78%, #F2FBF7 100%);
+    border-bottom:1px solid var(--border);
+    padding:44px 0 40px;
+  }
+  .eyebrow{
+    display:inline-block;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--primary-hover);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(1.85rem, 3.9vw, 3rem);
+    line-height:1.14;
+    letter-spacing:-.02em;
+    max-width:22ch;
+  }
+  .hero h1 span{color:var(--primary-hover)}
+  .lede{
+    margin-top:16px;
+    max-width:66ch;
+    color:var(--muted);
+    font-size:clamp(1rem, 1.5vw, 1.09rem);
+  }
+  .badges{
+    list-style:none;
+    padding:0;
+    margin:24px 0 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .badges li{
+    background:var(--mint);
+    border:1px solid var(--border);
+    color:#065F46;
+    font-size:.86rem;
+    font-weight:600;
+    padding:9px 15px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badges li::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--primary);
+    margin-right:8px;
+    vertical-align:1px;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    margin-top:28px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid transparent;
+    border-radius:var(--radius-btn);
+    padding:12px 18px;
+    font-family:inherit;
+    font-size:.95rem;
+    font-weight:700;
+    line-height:1.2;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:var(--primary);
+    color:#FFFFFF;
+    box-shadow:0 6px 18px rgba(16,185,129,.24);
+  }
+  .btn-primary:hover{background:var(--primary-hover);box-shadow:0 8px 22px rgba(5,150,105,.28)}
+  .btn-lg{padding:15px 24px;font-size:1rem}
+  .btn-mint{
+    background:var(--mint);
+    border-color:var(--border);
+    color:#065F46;
+  }
+  .btn-mint:hover{background:var(--mint-deep)}
+  .btn-outline{
+    background:var(--card);
+    border-color:var(--border);
+    color:#065F46;
+  }
+  .btn-outline:hover{background:var(--mint)}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--border);
+    color:#065F46;
+  }
+  .btn-ghost:hover{background:var(--mint)}
+  .btn.is-active{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#FFFFFF;
+  }
+  .btn.is-active:hover{background:var(--primary-hover)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(242,251,247,.94);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    padding:18px 0 16px;
+    margin-bottom:28px;
+  }
+  .search-row{display:flex;gap:10px;align-items:center}
+  .search-row input{
+    flex:1 1 auto;
+    min-width:0;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:14px 20px;
+    font-family:inherit;
+    font-size:.98rem;
+    color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .search-row input::placeholder{color:#7B8CA0}
+  .search-row input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 4px rgba(16,185,129,.16)}
+  .pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .pill{
+    background:var(--card);
+    border:1px solid var(--border);
+    color:#065F46;
+    font-family:inherit;
+    font-size:.85rem;
+    font-weight:600;
+    padding:9px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pill:hover{background:var(--mint)}
+  .pill[aria-pressed="true"]{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#FFFFFF;
+  }
+  .pill .count{opacity:.72;font-weight:700;margin-left:4px}
+  .toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:16px;
+  }
+  .result-count{color:var(--muted);font-size:.9rem}
+  .result-count strong{color:var(--ink)}
+
+  /* ---------- Cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(272px, 1fr));
+    gap:18px;
+    padding-bottom:8px;
+  }
+  .card{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-card);
+    padding:20px;
+    box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#B7E5D6}
+  .card[hidden]{display:none}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cat-badge{
+    background:var(--mint);
+    border:1px solid var(--border);
+    color:#065F46;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    padding:5px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:62%;
+  }
+  .meta{
+    color:var(--muted);
+    font-size:.76rem;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .card-title{
+    font-size:1.06rem;
+    line-height:1.3;
+    letter-spacing:-.01em;
+    margin-top:2px;
+  }
+  .card-file{
+    color:var(--muted);
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size:.78rem;
+    line-height:1.4;
+    word-break:break-all;
+  }
+  .card-actions{
+    display:flex;
+    gap:8px;
+    margin-top:auto;
+    padding-top:6px;
+  }
+  .card-actions .btn{flex:1 1 0;padding:11px 12px;font-size:.88rem}
+  .empty{
+    background:var(--card);
+    border:1px dashed var(--border);
+    border-radius:var(--radius-card);
+    padding:32px 24px;
+    text-align:center;
+    color:var(--muted);
+  }
+  .empty .btn{margin-top:14px}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--border);
+    background:#FFFFFF;
+    margin-top:44px;
+    padding:30px 0 40px;
+    color:var(--muted);
+    font-size:.88rem;
+  }
+  footer .wrap{display:grid;gap:14px}
+  footer strong{color:var(--ink)}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+  footer a{color:#065F46;font-weight:600}
+  .foot-note{max-width:80ch}
+
+  @media (max-width:640px){
+    .hero{padding:32px 0 30px}
+    .hero h1{max-width:none}
+    .badges li{font-size:.8rem;padding:8px 12px}
+    .btn-lg{width:100%}
+    .search-row{flex-wrap:wrap}
+    .search-row .btn{width:100%}
+    .toolbar .btn{width:100%}
+    .grid{grid-template-columns:1fr}
+    .card{padding:18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">KineticSFX v1.0 &middot; Free CC0 sound library</p>
+    <h1>400 free video editing sound effects, <span>mixed to broadcast spec</span></h1>
+    <p class="lede">Audition every whoosh, impact, riser, glitch, pop, foley click, downer, ambience, swipe and SciFi HUD cue right here in the browser. Then download the whole 400-file library as one ZIP &mdash; no account, no email, no attribution required.</p>
+    <ul class="badges">
+      <li>400 Broadcast WAVs</li>
+      <li>48 kHz &bull; -14 LUFS Normalized</li>
+      <li>CC0-1.0 Commercial &bull; No Attribution</li>
+      <li>Zero Signup</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="zips/KineticSFX_v1.0_Full_400_WAV_Pack.zip" download="KineticSFX_v1.0_Full_400_WAV_Pack.zip">&#11015; Download All 400 WAVs (32.35 MB Master ZIP)</a>
+      <a class="btn btn-ghost" href="#library">Browse the library &#8595;</a>
+    </div>
+  </div>
+</header>
+
+<main id="library">
+  <div class="wrap">
+    <section class="controls" aria-label="Search and filter the sound library">
+      <div class="search-row">
+        <label class="sr-only" for="search">Search sound effects by title, filename, prefix or category</label>
+        <input id="search" type="search" placeholder="Search 400 sounds &mdash; try &ldquo;whoosh&rdquo;, &ldquo;riser&rdquo;, &ldquo;Impact_Earth&rdquo;&hellip;" autocomplete="off" spellcheck="false">
+        <button id="clearSearch" class="btn btn-mint" type="button">Clear</button>
+      </div>
+      <div class="pills" id="categoryPills" role="group" aria-label="Filter by category"></div>
+      <div class="toolbar">
+        <p class="result-count" id="resultCount" aria-live="polite">Loading 400 sounds&hellip;</p>
+        <a class="btn btn-primary" id="downloadCategory" href="zips/KineticSFX_v1.0_Full_400_WAV_Pack.zip" download="KineticSFX_v1.0_Full_400_WAV_Pack.zip">&#128230; Download Category ZIP</a>
+      </div>
+    </section>
+
+    <div class="grid" id="grid" aria-busy="true"></div>
+    <p class="empty" id="empty" hidden>No sounds match that search. <button class="btn btn-mint" type="button" id="resetFilters">Reset filters</button></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-note"><strong>KineticSFX v1.0</strong> &mdash; 400 mono 48 kHz / 16-bit PCM WAV effects. Every file is normalized to -14.0 LUFS integrated with a -1.0 dBFS sample-peak ceiling and 4 ms de-click fades, then checksummed with SHA-256. Released under <a href="KineticSFX_v1.0_Master/LICENSE_CC0.txt">CC0-1.0</a>: monetized YouTube, client work, ads and games are all fine, with no attribution required.</p>
+    <nav aria-label="Pack resources">
+      <a href="KineticSFX_v1.0_Master/CATALOG_INDEX.csv">CATALOG_INDEX.csv</a>
+      <a href="KineticSFX_v1.0_Master/SHA256SUMS.txt">SHA256SUMS.txt</a>
+      <a href="manifest.json">manifest.json</a>
+      <a href="blogger_post.html">Pack guide &amp; licensing FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var MASTER_ZIP = "zips/KineticSFX_v1.0_Full_400_WAV_Pack.zip";
+  var CATEGORY_LABELS = {
+    "01_Whooshes_Swooshes": "Whooshes & Swooshes",
+    "02_Cinematic_Impacts_Hits": "Cinematic Impacts",
+    "03_Risers_Tension": "Risers & Tension",
+    "04_Glitch_Digital_Transitions": "Glitch & Digital",
+    "05_Creator_Pops_Accents": "Pops & Accents",
+    "06_Foley_Texture_Clicks": "Foley Clicks",
+    "07_Downers_Tape_Stops": "Downers & Tape Stops",
+    "08_Ambience_Drones": "Ambience & Drones",
+    "09_Swipes_Page_Turns": "Swipes & Page Turns",
+    "10_Tech_SciFi_HUD": "SciFi / HUD"
+  };
+
+  var grid = document.getElementById("grid");
+  var pillsBox = document.getElementById("categoryPills");
+  var searchInput = document.getElementById("search");
+  var clearBtn = document.getElementById("clearSearch");
+  var resetBtn = document.getElementById("resetFilters");
+  var resultCount = document.getElementById("resultCount");
+  var emptyMsg = document.getElementById("empty");
+  var downloadBtn = document.getElementById("downloadCategory");
+
+  var ITEMS = [];
+  var byId = {};
+  var cards = {};
+  var pills = [];
+  var currentCategory = "all";
+  var activeId = null;
+
+  var audio = new Audio();
+  audio.preload = "none";
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text) { node.textContent = text; }
+    return node;
+  }
+
+  function formatDuration(value) {
+    var secs = Number(value);
+    if (!isFinite(secs) || secs <= 0) { return "0.00s"; }
+    return secs.toFixed(2) + "s";
+  }
+
+  function formatLufs(value) {
+    var lufs = Number(value);
+    if (!isFinite(lufs)) { return "-14.0 LUFS"; }
+    return lufs.toFixed(1) + " LUFS";
+  }
+
+  function setPlayState(btn, playing) {
+    btn.textContent = playing ? "\u23F8 Stop" : "\u25B6 Preview";
+    btn.classList.toggle("is-active", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+
+  function stopPlayback() {
+    if (activeId === null) { return; }
+    var card = cards[activeId];
+    audio.pause();
+    try { audio.currentTime = 0; } catch (err) { /* not seekable yet */ }
+    if (card) { setPlayState(card.btn, false); }
+    activeId = null;
+  }
+
+  function togglePlay(itemId) {
+    var item = byId[itemId];
+    var card = cards[itemId];
+    if (!item || !card) { return; }
+    if (activeId === itemId) { stopPlayback(); return; }
+
+    stopPlayback();
+    audio.src = item.path;
+    activeId = itemId;
+    setPlayState(card.btn, true);
+    var started = audio.play();
+    if (started && typeof started.catch === "function") {
+      started.catch(function () {
+        if (activeId === itemId) { stopPlayback(); }
+        card.btn.title = "Browser blocked playback - click again";
+      });
+    }
+  }
+
+  audio.addEventListener("ended", stopPlayback);
+  audio.addEventListener("error", function () {
+    if (activeId !== null) {
+      var card = cards[activeId];
+      if (card) { card.btn.title = "Audio file could not be loaded"; }
+      stopPlayback();
+    }
+  });
+
+  function buildCard(item) {
+    var card = el("article", "card");
+
+    var top = el("div", "card-top");
+    var badge = el("span", "cat-badge", CATEGORY_LABELS[item.category] || item.category);
+    badge.title = item.category;
+    var meta = el("span", "meta", formatDuration(item.duration) + " \u00B7 " + formatLufs(item.lufs));
+    top.appendChild(badge);
+    top.appendChild(meta);
+
+    var title = el("h2", "card-title", item.title);
+    var file = el("p", "card-file", item.filename);
+
+    var actions = el("div", "card-actions");
+    var playBtn = el("button", "btn btn-mint", "\u25B6 Preview");
+    playBtn.type = "button";
+    playBtn.dataset.play = item.id;
+    playBtn.setAttribute("aria-pressed", "false");
+    playBtn.setAttribute("aria-label", "Preview " + item.title);
+
+    var dl = el("a", "btn btn-outline", "\u2B07 WAV");
+    dl.href = item.path;
+    dl.download = item.filename;
+    dl.setAttribute("aria-label", "Download " + item.filename);
+
+    actions.appendChild(playBtn);
+    actions.appendChild(dl);
+
+    card.appendChild(top);
+    card.appendChild(title);
+    card.appendChild(file);
+    card.appendChild(actions);
+
+    cards[item.id] = { root: card, btn: playBtn, item: item };
+    return card;
+  }
+
+  function setCategory(category) {
+    currentCategory = category;
+    pills.forEach(function (pill) {
+      pill.setAttribute("aria-pressed", pill.dataset.category === category ? "true" : "false");
+    });
+
+    if (category === "all") {
+      downloadBtn.href = MASTER_ZIP;
+      downloadBtn.download = "KineticSFX_v1.0_Full_400_WAV_Pack.zip";
+      downloadBtn.textContent = "\uD83D\uDCE6 Download All 400 (Master ZIP)";
+    } else {
+      downloadBtn.href = "zips/KineticSFX_" + category + ".zip";
+      downloadBtn.download = "KineticSFX_" + category + ".zip";
+      downloadBtn.textContent = "\uD83D\uDCE6 Download " +
+        (CATEGORY_LABELS[category] || category) + " (40 WAVs)";
+    }
+    applyFilters();
+  }
+
+  function applyFilters() {
+    var query = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    var activeHidden = false;
+
+    ITEMS.forEach(function (item) {
+      var card = cards[item.id];
+      if (!card) { return; }
+      var matchesCategory = currentCategory === "all" || item.category === currentCategory;
+      var matchesQuery = !query || item.haystack.indexOf(query) !== -1;
+      var show = matchesCategory && matchesQuery;
+      card.root.hidden = !show;
+      if (show) {
+        visible += 1;
+      } else if (activeId === item.id) {
+        activeHidden = true;
+      }
+    });
+
+    if (activeHidden) { stopPlayback(); }
+
+    resultCount.innerHTML = "";
+    var strong = el("strong", null, String(visible));
+    resultCount.appendChild(strong);
+    resultCount.appendChild(document.createTextNode(
+      " of " + ITEMS.length + " sounds" +
+      (currentCategory === "all" ? "" : " in " + (CATEGORY_LABELS[currentCategory] || currentCategory)) +
+      (query ? " matching \u201C" + searchInput.value.trim() + "\u201D" : "")
+    ));
+    emptyMsg.hidden = visible !== 0;
+    grid.setAttribute("aria-busy", "false");
+  }
+
+  function buildPills(counts) {
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "pill";
+    all.dataset.category = "all";
+    all.setAttribute("aria-pressed", "true");
+    all.appendChild(document.createTextNode("All"));
+    all.appendChild(el("span", "count", "(" + ITEMS.length + ")"));
+    pillsBox.appendChild(all);
+    pills.push(all);
+
+    counts.forEach(function (entry) {
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "pill";
+      pill.dataset.category = entry.category;
+      pill.setAttribute("aria-pressed", "false");
+      pill.appendChild(document.createTextNode(entry.label));
+      pill.appendChild(el("span", "count", "(" + entry.count + ")"));
+      pillsBox.appendChild(pill);
+      pills.push(pill);
+    });
+
+    pillsBox.addEventListener("click", function (event) {
+      var pill = event.target.closest(".pill");
+      if (pill) { setCategory(pill.dataset.category); }
+    });
+  }
+
+  function render(items) {
+    ITEMS = items;
+    byId = {};
+    var fragment = document.createDocumentFragment();
+    var counts = [];
+    var seen = {};
+
+    items.forEach(function (item) {
+      byId[item.id] = item;
+      item.haystack = [item.title, item.filename, item.prefix, item.category]
+        .join(" ").toLowerCase();
+      fragment.appendChild(buildCard(item));
+
+      if (!seen[item.category]) {
+        seen[item.category] = { category: item.category, label: CATEGORY_LABELS[item.category] || item.category, count: 0 };
+        counts.push(seen[item.category]);
+      }
+      seen[item.category].count += 1;
+    });
+
+    grid.innerHTML = "";
+    grid.appendChild(fragment);
+    buildPills(counts);
+    applyFilters();
+  }
+
+  function showError(message) {
+    grid.setAttribute("aria-busy", "false");
+    resultCount.textContent = "Library could not be loaded.";
+    emptyMsg.hidden = false;
+    emptyMsg.textContent = message + " ";
+    var retry = el("button", "btn btn-mint", "Retry");
+    retry.type = "button";
+    retry.id = "retryLoad";
+    retry.addEventListener("click", function () { window.location.reload(); });
+    emptyMsg.appendChild(retry);
+  }
+
+  grid.addEventListener("click", function (event) {
+    var play = event.target.closest("[data-play]");
+    if (play) { togglePlay(play.dataset.play); }
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") { searchInput.value = ""; applyFilters(); }
+  });
+  clearBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    applyFilters();
+    searchInput.focus();
+  });
+  resetBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    setCategory("all");
+  });
+
+  fetch("manifest.json", { cache: "no-cache" })
+    .then(function (response) {
+      if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("manifest.json is empty");
+      }
+      render(data);
+    })
+    .catch(function (error) {
+      showError("Could not read manifest.json (" + error.message + "). Serve this folder over HTTP.");
+    });
+})();
+</script>
+
+
+
+</body>
+</html>
